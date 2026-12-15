@@ -1,1 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guitar World 🎸</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f9ff;
+  color: #17345c;
+  text-align: center;
+}
+header {
+  background: #1769d2;
+  color: white;
+  padding: 25px;
+}
+h1 { margin: 5px; }
+section {
+  background: white;
+  margin: 20px auto;
+  padding: 22px;
+  border-radius: 18px;
+  max-width: 550px;
+  box-shadow: 0 3px 12px #ccd9eb;
+}
+button {
+  background: #1769d2;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  margin: 7px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:active { background: #0c438d; }
+input {
+  padding: 12px;
+  border: 2px solid #1769d2;
+  border-radius: 9px;
+  font-size: 16px;
+}
+.string {
+  display: block;
+  width: 90%;
+  margin: 13px auto;
+  background: #ffd447;
+  color: #17345c;
+  font-weight: bold;
+  height: 43px;
+  border-radius: 10px;
+}
+.string:active { background: #49bd72; }
+footer {
+  padding: 25px;
+  background: #1769d2;
+  color: white;
+}
+</style>
+</head>
+<body>
 
+<header>
+  <h1>🎸 Guitar World</h1>
+  <p>Научись играть на гитаре бесплатно!</p>
+</header>
+
+<section>
+  <h2>Добро пожаловать на урок!</h2>
+  <p>Начни своё музыкальное путешествие!</p>
+  <input id="username" placeholder="Твоё имя или ник">
+  <br><br>
+  <button onclick="createProfile()">Создать профиль</button>
+  <p id="profile"></p>
+</section>
+
+<section>
+  <h2>🎸 Виртуальная гитара</h2>
+  <p>Нажимай на струны и слушай звуки!</p>
+  <button class="string" onclick="play(329.63)">1 — Ми (тонкая)</button>
+  <button class="string" onclick="play(246.94)">2 — Си</button>
+  <button class="string" onclick="play(196)">3 — Соль</button>
+  <button class="string" onclick="play(146.83)">4 — Ре</button>
+  <button class="string" onclick="play(110)">5 — Ля</button>
+  <button class="string" onclick="play(82.41)">6 — Ми (толстая)</button>
+</section>
+
+<section>
+  <h2>📚 Бесплатные уроки</h2>
+  <button onclick="lesson(1)">Урок 1 — Знакомство с гитарой</button>
+  <button onclick="lesson(2)">Урок 2 — Шесть струн</button>
+  <button onclick="lesson(3)">Урок 3 — Первые аккорды</button>
+  <p id="lesson"></p>
+</section>
+
+<section>
+  <h2>🎵 Мои песни</h2>
+  <p>Здесь скоро появятся песни для обучения!</p>
+  <button onclick="alert('Раздел песен скоро откроется!')">Открыть песни</button>
+</section>
+
+<footer>
+  <p>Guitar World © 2026</p>
+  <p>Учись играть с удовольствием! 💙</p>
+</footer>
+
+<script>
+function createProfile() {
+  let name = document.getElementById("username").value;
+  if (!name.trim()) {
+    alert("Введи своё имя!");
+    return;
+  }
+  localStorage.setItem("guitarUser", name);
+  document.getElementById("profile").innerText =
+    "Добро пожаловать, " + name + "! 🎸";
+}
+
+function lesson(number) {
+  let lessons = {
+    1: "Это твоя первая гитара! У неё шесть струн.",
+    2: "Запомни струны: Ми, Си, Соль, Ре, Ля, Ми.",
+    3: "Аккорды помогают играть песни. Начни с аккорда Em!"
+  };
+  document.getElementById("lesson").innerText = lessons[number];
+}
+
+function play(frequency) {
+  const audio = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+
+  oscillator.type = "triangle";
+  oscillator.frequency.value = frequency;
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  gain.gain.setValueAtTime(0.3, audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001, audio.currentTime + 1
+  );
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime + 1);
+}
+
+window.onload = function() {
+  let name = localStorage.getItem("guitarUser");
+  if (name) {
+    document.getElementById("username").value = name;
+    document.getElementById("profile").innerText =
+      "С возвращением, " + name + "! 🎸";
+  }
+}
+</script>
+
+</body>
+    </html>
